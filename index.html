@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Advanced Water Quality Lab Report</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+</head>
+
+<body>
+
+    <div class="container">
+
+    <!-- FORM -->
+
+        <div class="form-box">
+
+        <div class="form-header">
+        <h1>Water Test Report Generator</h1>
+        <p>Smart Laboratory Reporting System</p>
+        </div>
+
+        <div class="grid">
+
+            <div class="input-group">
+            <label>Customer Name</label>
+            <input type="text" id="customer" placeholder="Enter customer name">
+            </div>
+
+            <div class="input-group">
+                <label>Address</label>
+                <textarea 
+                    id="address" 
+                    placeholder="Enter Address"
+                    rows="1">
+                </textarea>
+            </div>
+
+            <div class="input-group">
+            <label>Contact number</label>
+            <input type="number" id="phone" placeholder="Enter phone number">
+            </div>
+
+
+            <div class="input-group">
+            <label>Location</label>
+            <input type="text" id="location" placeholder="Enter location">
+            </div>
+
+            <div class="input-group">
+            <label>Date</label>
+            <input type="date" id="date">
+            </div>
+
+            <div class="input-group">
+            <label>pH Value</label>
+            <input type="number" step="0.1" id="ph" placeholder="Example: 7.2">
+            </div>
+
+            <div class="input-group">
+            <label>TDS (mg/L)</label>
+            <input type="number" id="tds" placeholder="Example: 120">
+            </div>
+
+            <div class="input-group">
+            <label>Iron (mg/L)</label>
+            <input type="number" step="0.01" id="iron" placeholder="Example: 0.2">
+            </div>
+
+            <div class="input-group">
+            <label>Colour (Hazen)</label>
+            <input type="number" id="colour" placeholder="Example: 3">
+            </div>
+
+            <div class="input-group">
+            <label>Turbidity (NTU)</label>
+            <input type="number" step="0.1" id="turbidity" placeholder="Example: 0.5">
+            </div>
+
+            <div class="input-group">
+                <label>Hardness</label>
+                <input type="number" step="0.1" id="hardness" placeholder="Example: 200">
+                </div>
+
+        </div>
+
+
+
+        <button class="btn" id="generateBtn" onclick="generateReport()">
+            <i class="fa-solid fa-gears"></i>
+            Generate Report
+        </button>
+
+        </div>
+
+    <div id="page1">
+
+    <!-- REPORT -->
+
+    <div class="report" id="reportContent">
+
+    <div class="top-strip">
+
+        <div class="lab-badge">
+
+        </div>
+
+        <div class="report-no">
+        Report No :
+        <span id="reportNumber">CMW-2026-001</span>
+        </div>
+
+    </div>
+
+    <!-- HEADER -->
+
+    <div class="report-header">
+
+        <!-- LEFT COMPANY BRAND -->
+
+        <div class="lab-logo-box">
+
+            <div class="water-drop"></div>
+
+            <div class="logo-text">
+
+                <h2 class="company-name">
+                    CM Water Purifier
+                </h2>
+                <p class="report-badge">
+                    <i class="fa-solid fa-phone"></i>&nbsp;
+                    +91 9947961000</p>
+
+                <p class="company-tagline">
+                    Pure Water • Better Health • Better Life
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- CENTER REPORT TITLE -->
+
+        <div class="center-title">
+
+            <div class="report-badge">
+                WATER TESTING REPORT
+            </div>
+
+            <h1>
+                WATER QUALITY ANALYSIS
+            </h1>
+
+            <p>
+                Chemical, Physical & Drinking Water Assessment
+            </p>
+
+            <div class="tags">
+                <span>WHO Standard</span>
+                <span>BIS Certified</span>
+                <span>Safe Water Check</span>
+            </div>
+
+        
+
+        </div>
+
+        <!-- RIGHT SCORE CARD -->
+
+        <div class="score-card">
+
+            <div class="score-circle">
+                <span id="waterScore">96</span>
+            </div>
+
+            <h2 id="qualityGrade">A+</h2>
+
+            <p id="gradeText">
+                Excellent Quality
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- INFO -->
+
+    <div class="info-grid">
+
+        <div class="info-box">
+        <span>Customer</span>
+        <p id="r_customer">---</p>
+        </div>
+
+        <div class="info-box">
+        <span>Address</span>
+        <p id="r_address">---</p>
+        </div>
+
+        <div class="info-box">
+        <span>Phone Number</span>
+        <p id="r_phone">---</p>
+        </div>
+
+        <div class="info-box">
+        <span>Location</span>
+        <p id="r_location">---</p>
+        </div>
+
+        <div class="info-box">
+        <span>Date</span>
+        <p id="r_date">---</p>
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-wrap">
+
+        <table>
+
+        <thead>
+        <tr>
+            <th>Parameter</th>
+            <th>Result</th>
+            <th>Unit</th>
+            <th>Standard Limit</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr>
+            <td>pH</td>
+            <td id="r_ph">---</td>
+            <td>-</td>
+            <td>6.5 - 8.5</td>
+            <td id="ph_status">Good</td>
+        </tr>
+
+        <tr>
+            <td>Total Dissolved Solids (TDS)</td>
+            <td id="r_tds">---</td>
+            <td>mg/L</td>
+            <td>500</td>
+            <td id="tds_status">Good</td>
+        </tr>
+
+        <tr>
+            <td>Iron</td>
+            <td id="r_iron">---</td>
+            <td>mg/L</td>
+            <td>0.3</td>
+            <td id="iron_status">Good</td>
+        </tr>
+
+        <tr>
+            <td>Colour</td>
+            <td id="r_colour">---</td>
+            <td>Hazen</td>
+            <td>5</td>
+            <td id="colour_status">Good</td>
+        </tr>
+
+        <tr>
+            <td>Turbidity</td>
+            <td id="r_turbidity">---</td>
+            <td>NTU</td>
+            <td>1</td>
+            <td id="turbidity_status">Good</td>
+        </tr>
+
+        <tr>
+            <td>Hardness</td>
+            <td id="r_hardness">---</td>
+            <td>mg/L</td>
+            <td>200</td>
+            <td id="hardness_status">Good</td>
+            </tr>
+
+        </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- RESULT -->
+
+    <div class="result-box" id="resultBox">
+        Result Status : Water Sample Suitable For Drinking
+    </div>
+
+    <!-- ANALYSIS -->
+
+    <div class="analysis-grid">
+
+    <div class="analysis-card">
+
+    <h3>Potability Status</h3>
+
+    <div class="status-pill" id="potabilityStatus">
+        SAFE FOR DRINKING
+    </div>
+
+    <p>
+        Water sample complies with permissible drinking standards.
+    </p>
+
+    </div>
+
+    <div class="analysis-card">
+
+    <h3>Risk Assessment</h3>
+
+    <div class="risk-meter">
+    <div class="risk-fill" id="riskFill"></div>
+    </div>
+
+    <p id="riskText">
+        Low Contamination Risk
+    </p>
+
+    </div>
+
+    <div class="analysis-card">
+
+    <h3>Water Balance</h3>
+
+    <div class="mineral-item">
+
+    <label>TDS</label>
+
+    <div class="bar">
+    <div class="fill" id="tdsBar"></div>
+    </div>
+
+    </div>
+
+    <div class="mineral-item">
+
+    <label>Iron</label>
+
+    <div class="bar">
+    <div class="fill" id="ironBar"></div>
+    </div>
+
+    </div>
+
+    <div class="mineral-item">
+
+    <label>Turbidity</label>
+
+    <div class="bar">
+    <div class="fill" id="turbidityBar"></div>
+    </div>
+
+    </div>
+
+    <div class="mineral-item">
+
+        <label>Hardness</label>
+        
+        <div class="bar">
+        <div class="fill" id="hardnessBar"></div>
+        </div>
+        
+    </div>
+
+    </div>
+
+    </div>
+
+    <!-- AI SUMMARY -->
+
+    <div class="ai-summary">
+
+    <div class="summary-title">
+    🤖 AI Water Quality Summary
+    </div>
+
+    <p id="aiSummary">
+    Water sample demonstrates excellent quality and safe mineral composition.
+    </p>
+
+    </div>
+
+    </div> <!-- report -->
+    </div> <!-- page1 -->
+
+    <div id="page2">
+
+    <div class="report">
+
+    <!-- WQI -->
+        
+    <div class="wqi-section">
+    <div class="wqi-card">
+
+    <h3 style="margin-bottom:20px;color:#004d73;">
+    Water Quality Index (WQI)
+    </h3>
+
+    <div class="wqi-wrapper">
+
+    <div class="wqi-ring">
+
+    <svg width="180" height="180">
+
+    <circle cx="90" cy="90" r="70" stroke="#dbeaf2" stroke-width="12" fill="none"></circle>
+
+    <circle id="progressRing" cx="90" cy="90" r="70" stroke="#00b894" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="40" transform="rotate(-90 90 90)">
+    </circle>
+
+    </svg>
+
+    <div class="wqi-text">
+    <h2 id="wqiValue">96</h2>
+    <span>WQI</span>
+    </div>
+
+    </div>
+
+    <div class="quality-list">
+
+    <div class="quality-row excellent">
+    <span>90 - 100</span>
+    <span>Excellent</span>
+    </div>
+
+    <div class="quality-row good">
+    <span>70 - 89</span>
+    <span>Good</span>
+    </div>
+
+    <div class="quality-row moderate">
+    <span>50 - 69</span>
+    <span>Moderate</span>
+    </div>
+
+    <div class="quality-row poor">
+    <span>0 - 49</span>
+    <span>Poor</span>
+    </div>
+
+    </div>
+
+    </div>
+
+    </div>
+
+    </div>
+
+    <!-- GRADE SYSTEM -->
+
+    <div class="grade-system">
+
+    <h3>Water Quality Grading System</h3>
+
+    <div class="grade-list">
+
+    <div class="grade-card grade-a">
+    Grade A+<br>
+    Excellent Water
+    </div>
+
+    <div class="grade-card grade-b">
+    Grade B<br>
+    Good Quality
+    </div>
+
+    <div class="grade-card grade-c">
+    Grade C<br>
+    Moderate Quality
+    </div>
+
+    <div class="grade-card grade-d">
+    Grade D<br>
+    Unsafe Water
+    </div>
+
+    </div>
+
+    </div>
+
+
+    <!-- SIGNATURE -->
+
+    <div class="signature">
+
+    <div class="signature-box">
+    <div class="line"></div>
+    <p>Lab Technician</p>
+    </div>
+
+    <div class="signature-box">
+    <div class="line"></div>
+    <p>Authorized Signature</p>
+    </div>
+
+    </div> <!-- signature -->
+
+    </div> <!-- report -->
+
+    </div> <!-- page2 -->
+
+    <button class="btn" id="downloadBtn" onclick="downloadPDF()">
+        <i class="fa-solid fa-file-pdf"></i>
+        Download PDF Report
+    </button>
+
+    </div>
+
+</body>
+</html>
